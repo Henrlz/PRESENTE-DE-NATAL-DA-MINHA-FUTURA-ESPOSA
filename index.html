@@ -1,0 +1,245 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Convite Especial — Zooparque Itatiba</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+
+<style>
+:root{
+  --brand:#0ea5e9;
+  --brand2:#0284c7;
+  --ink:#0f172a;
+  --muted:#475569;
+  --shadow:0 18px 40px rgba(2,132,199,.18);
+  --radius:22px;
+}
+
+*{box-sizing:border-box}
+body{
+  margin:0;
+  font-family:Inter,system-ui,Arial,sans-serif;
+  background:linear-gradient(180deg,#ffffff,#f3fbff);
+  color:var(--ink);
+}
+
+.container{
+  max-width:1100px;
+  margin:auto;
+  padding:48px 20px 64px;
+}
+
+/* animações */
+@keyframes fadeUp{
+  from{opacity:0; transform:translateY(16px)}
+  to{opacity:1; transform:none}
+}
+@keyframes slowPan{
+  0%{transform:scale(1.05) translate(0,0)}
+  50%{transform:scale(1.1) translate(-12px,-10px)}
+  100%{transform:scale(1.05) translate(0,0)}
+}
+@keyframes twinkle{
+  0%,100%{opacity:.25}
+  50%{opacity:.6}
+}
+@keyframes floatUp{
+  0%{opacity:0; transform:translateY(0)}
+  20%{opacity:.6}
+  100%{opacity:0; transform:translateY(-120px)}
+}
+
+/* HERO */
+.hero{
+  display:grid;
+  grid-template-columns:1.1fr .9fr;
+  gap:32px;
+  align-items:center;
+}
+
+.hero-art{
+  position:relative;
+  height:380px;
+  border-radius:var(--radius);
+  overflow:hidden;
+  box-shadow:var(--shadow);
+  animation:fadeUp .8s ease both;
+}
+
+/* imagem principal */
+.hero-image{
+  position:absolute;
+  inset:0;
+  background:url("./ilustracao-zoo.jpg") center/cover no-repeat;
+  animation:slowPan 14s ease-in-out infinite;
+}
+
+/* overlay */
+.hero-art::after{
+  content:"";
+  position:absolute;
+  inset:0;
+  background:linear-gradient(180deg,rgba(0,0,0,.1),rgba(0,0,0,.35));
+}
+
+/* brilhos */
+.spark{
+  position:absolute;
+  width:8px;
+  height:8px;
+  background:white;
+  border-radius:50%;
+  opacity:.4;
+  animation:twinkle 2.8s infinite;
+}
+.s1{top:15%;left:12%}
+.s2{top:20%;left:80%;animation-delay:.6s}
+.s3{top:65%;left:20%;animation-delay:1s}
+.s4{top:55%;left:88%;animation-delay:.3s}
+
+/* corações */
+.heart{
+  position:absolute;
+  bottom:10%;
+  font-size:18px;
+  animation:floatUp 4s infinite;
+  opacity:0;
+}
+.h1{left:15%;animation-delay:.4s}
+.h2{left:40%;animation-delay:1.2s}
+.h3{left:70%;animation-delay:.8s}
+
+/* texto hero */
+.hero-copy{
+  animation:fadeUp .9s ease .1s both;
+}
+.hero-copy h1{
+  font-family:"Playfair Display",serif;
+  font-size:42px;
+  margin:0 0 12px;
+}
+.hero-copy h2{
+  font-family:"Playfair Display",serif;
+  font-size:24px;
+  margin:0 0 14px;
+  color:#0b3a55;
+}
+.hero-copy p{
+  color:var(--muted);
+}
+
+/* detalhes */
+.section{
+  margin-top:48px;
+  animation:fadeUp .9s ease .2s both;
+}
+.section h3{
+  font-family:"Playfair Display",serif;
+  font-size:32px;
+  margin-bottom:20px;
+}
+
+.cards{
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  gap:20px;
+}
+.card{
+  background:#fff;
+  border-radius:var(--radius);
+  padding:20px;
+  text-align:center;
+  box-shadow:0 12px 26px rgba(2,132,199,.14);
+}
+
+/* mensagem */
+.note{
+  margin-top:40px;
+  background:#fff;
+  border-radius:var(--radius);
+  padding:28px;
+  text-align:center;
+  box-shadow:var(--shadow);
+}
+.note p{line-height:1.7}
+.signature{font-weight:600;margin:20px 0}
+
+/* botão */
+.btn{
+  display:inline-block;
+  padding:14px 20px;
+  background:linear-gradient(180deg,var(--brand),var(--brand2));
+  color:white;
+  text-decoration:none;
+  font-weight:700;
+  border-radius:14px;
+  box-shadow:0 16px 32px rgba(2,132,199,.3);
+}
+
+/* responsivo */
+@media(max-width:900px){
+  .hero{grid-template-columns:1fr}
+}
+</style>
+</head>
+
+<body>
+<div class="container">
+
+<section class="hero">
+  <div class="hero-art">
+    <div class="hero-image"></div>
+
+    <span class="spark s1"></span>
+    <span class="spark s2"></span>
+    <span class="spark s3"></span>
+    <span class="spark s4"></span>
+
+    <span class="heart h1">❤️</span>
+    <span class="heart h2">❤️</span>
+    <span class="heart h3">❤️</span>
+  </div>
+
+  <div class="hero-copy">
+    <h1>Você está convidada<br>para um dia especial</h1>
+    <h2>Zooparque Itatiba — Natal 2025</h2>
+    <p>Um presente de amor: uma aventura inesquecível juntos.</p>
+  </div>
+</section>
+
+<section class="section">
+  <h3>Detalhes do Nosso Dia Especial</h3>
+
+  <div class="cards">
+    <div class="card"><h4>O Quê</h4><p>Zooparque Itatiba</p></div>
+    <div class="card"><h4>Quando</h4><p>Natal 2025</p></div>
+    <div class="card"><h4>Por Quê</h4><p>Celebrar nosso amor</p></div>
+  </div>
+
+  <div class="note">
+    <p>
+      Este presente é um convite para vivermos um momento especial juntos.
+      Dois ingressos pensados para um dia leve, diferente e cheio de descobertas.
+      Que esse passeio se transforme em boas lembranças.
+    </p>
+
+    <p class="signature">
+      Feliz Natal, Yasmin.<br>
+      Com todo meu amor ❤️
+    </p>
+
+    <a class="btn"
+       href="./Meus%20Ingressos%20-%2024873513%20-%202025-12-23%2010_17_00.pdf"
+       download="Ingressos-Zooparque-Itatiba.pdf">
+       Baixar Ingressos
+    </a>
+  </div>
+</section>
+
+</div>
+</body>
+</html>
